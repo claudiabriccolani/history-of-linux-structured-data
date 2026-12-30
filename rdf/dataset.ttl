@@ -197,10 +197,5 @@ person:torvalds a foaf:Person ;
     schema:alumniOf organization:uh ;
     schema:birthDate "1969-12-28"^^xsd:date .
 
-concept:concepts a skos:ConceptScheme ;
-    owl:sameAs <http://id.loc.gov/authorities/subjects/sh85094982>,
-        <http://www.wikidata.org/entity/Q1130645>,
-        <http://www.wikidata.org/entity/Q133475>,
-        <http://www.wikidata.org/entity/Q341>,
-        <http://www.wikidata.org/entity/Q9135> .
+concept:concepts a skos:ConceptScheme .
 

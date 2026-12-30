@@ -6,6 +6,8 @@
 3. rdf/dataset.ttl and rdf/dataset.rdf parse, hold the same graph, and
    contain one triple for every <relation> of the TEI. No authority
    identifier ends up inside a literal (for example skos:definition).
+   Nothing in SKOS has owl:sameAs, and each Wikidata, VIAF, GeoNames or
+   LCSH idno gives exactly one link, with no other links in the dataset.
 4. No placeholder text is left in the repository.
 5. No internal link or image of index.html or the HTML edition is broken.
 6. The entity table and the counts in index.html match the files.
@@ -26,7 +28,7 @@ from urllib.parse import unquote, urlsplit
 from lxml import etree, html
 from rdflib import Graph, Literal, URIRef
 from rdflib.compare import isomorphic
-from rdflib.namespace import OWL, SKOS
+from rdflib.namespace import OWL, RDF, SKOS
 
 ROOT = Path(__file__).resolve().parent.parent
 TEI_FILE = ROOT / "tei" / "history_of_linux.xml"
@@ -211,7 +213,47 @@ def check_rdf(tei):
     leaked = [f"{s} {p}" for s, p, o in turtle if isinstance(o, Literal) and any(v in o for v in idnos)]
     report(not leaked, f"No literal in dataset.ttl contains one of the {len(idnos)} authority identifiers"
            + (f"; found in: {leaked}" if leaked else ""))
+    check_authority_links(tei, turtle)
     return turtle
+
+
+def entity_uri(element):
+    """URI of a TEI entity element, worked out here independently of tei2rdf.py."""
+    tag = local(element)
+    if tag == "bibl":
+        category = "article" if element.get("type") == "article" else "document"
+    else:
+        category = {"person": "person", "org": "organization", "place": "place", "object": "software",
+                    "event": "event", "category": "concept", "taxonomy": "concept"}[tag]
+    return URIRef(f"{BASE}{category}/{uri_name(element.get(XML_ID))}")
+
+
+def check_authority_links(tei, graph):
+    # Nothing in SKOS (concept or concept scheme) may use owl:sameAs
+    skos = {s for s, _, o in graph.triples((None, RDF.type, None)) if o in (SKOS.Concept, SKOS.ConceptScheme)}
+    wrong = [f"{s.n3(graph.namespace_manager)} owl:sameAs {o}"
+             for s, _, o in graph.triples((None, OWL.sameAs, None)) if s in skos]
+    report(not wrong, "No skos:Concept or skos:ConceptScheme has owl:sameAs"
+           + (f"; found: {wrong}" if wrong else ""))
+
+    # Each authority idno gives exactly one link, from the entity it belongs to
+    # (the nearest element with an xml:id), and the dataset has no other links
+    expected = Counter()
+    for idno in tei.iterfind(".//tei:idno", NS):
+        if idno.get("type") not in AUTHORITIES:
+            continue
+        owner = next(a for a in idno.iterancestors() if a.get(XML_ID))
+        predicate = SKOS.exactMatch if local(owner) == "category" else OWL.sameAs
+        target = normalise(idno.text).replace("https://www.wikidata.org/", "http://www.wikidata.org/")
+        expected[(entity_uri(owner), predicate, URIRef(target))] += 1
+    actual = Counter(t for p in (OWL.sameAs, SKOS.exactMatch) for t in graph.triples((None, p, None)))
+    nm = graph.namespace_manager
+    problems = [f"missing {' '.join(x.n3(nm) for x in t)}" for t in expected if t not in actual]
+    problems += [f"not from an idno: {' '.join(x.n3(nm) for x in t)}" for t in actual if t not in expected]
+    problems += [f"idno repeated in the TEI: {t[2]}" for t, n in expected.items() if n > 1]
+    report(not problems, f"Each of the {sum(expected.values())} authority idno elements gives exactly one link"
+           f" (owl:sameAs or skos:exactMatch), and there are no others"
+           + (f"; {problems}" if problems else ""))
 
 
 def check_placeholders():

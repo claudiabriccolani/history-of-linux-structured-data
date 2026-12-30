@@ -105,7 +105,10 @@ class Converter:
         self.uris[xml_id] = uri
         self.add(uri, RDF.type, rdf_class)
         for idno in element.iterfind(".//tei:idno", NS):
-            if idno.get("type") in AUTHORITIES:
+            # An idno belongs to the nearest element with an xml:id: the
+            # taxonomy must not take the identifiers of its categories.
+            owner = next(a for a in idno.iterancestors() if a.get(XML_ID))
+            if idno.get("type") in AUTHORITIES and owner is element:
                 self.add(uri, match, authority_uri(idno))
         return uri
 

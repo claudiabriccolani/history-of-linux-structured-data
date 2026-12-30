@@ -1,0 +1,46 @@
+@prefix hol: <https://example.org/history-of-linux/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+@prefix sioc: <http://rdfs.org/sioc/ns#> .
+@prefix edm: <http://www.europeana.eu/schemas/edm/> .
+
+<https://example.org/history-of-linux/ontology> a owl:Ontology ;
+    dcterms:title "History of Linux ontology"@en ;
+    dcterms:description "Properties defined for the project because no reused ontology expresses them. All classes and all other properties are reused."@en .
+
+hol:hasHistoricalBackground a owl:ObjectProperty ;
+    rdfs:label "has historical background"@en ;
+    rdfs:comment "Links an article to the earlier software whose history it tells as a premise."@en ;
+    rdfs:subPropertyOf schema:mentions ;
+    rdfs:domain fabio:WikipediaEntry ; rdfs:range fabio:ComputerProgram .
+
+hol:announces a owl:ObjectProperty ;
+    rdfs:label "announces"@en ;
+    rdfs:comment "Links a post to the software it makes public for the first time."@en ;
+    rdfs:subPropertyOf schema:about ;
+    rdfs:domain sioc:Post ; rdfs:range fabio:ComputerProgram .
+
+hol:announcesAdoptionOf a owl:ObjectProperty ;
+    rdfs:label "announces adoption of"@en ;
+    rdfs:comment "Links a document to the licence whose adoption it declares."@en ;
+    rdfs:subPropertyOf schema:about ;
+    rdfs:domain fabio:Expression ; rdfs:range dcterms:LicenseDocument .
+
+hol:developedOn a owl:ObjectProperty ;
+    rdfs:label "developed on"@en ;
+    rdfs:comment "Links a program to the system used as its development environment. It does not imply that code was reused."@en ;
+    rdfs:domain fabio:ComputerProgram ; rdfs:range fabio:ComputerProgram .
+
+hol:wasOpenedBy a owl:ObjectProperty ;
+    rdfs:label "was opened by"@en ;
+    rdfs:comment "Links a public debate to the post that started it."@en ;
+    rdfs:domain edm:Event ; rdfs:range sioc:Post .
+
+hol:postedIn a owl:DatatypeProperty ;
+    rdfs:label "posted in"@en ;
+    rdfs:comment "Name of the newsgroup where a post appeared. The newsgroup is a value, not an entity of its own."@en ;
+    rdfs:domain sioc:Post ; rdfs:range xsd:string .

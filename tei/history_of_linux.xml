@@ -21,7 +21,7 @@
         <note>Project for the course Information Science and Cultural Heritage, a.y. 2025-2026.</note>
       </notesStmt>
       <sourceDesc>
-        <bibl><title>History of Linux</title>, <publisher>Wikipedia</publisher>, last edited <date type="lastEdited" when="2026-12-06">6 December 2026</date>, retrieved <date type="retrieved" when="2026-12-29">29 December 2026</date>. <ptr target="https://en.wikipedia.org/wiki/History_of_Linux"/></bibl>
+        <bibl type="article" xml:id="article"><title>History of Linux</title>, <publisher>Wikipedia</publisher>, last edited <date type="lastEdited" when="2026-12-06">6 December 2026</date>, retrieved <date type="retrieved" when="2026-12-29">29 December 2026</date>. <ptr target="https://en.wikipedia.org/wiki/History_of_Linux"/></bibl>
       </sourceDesc>
     </fileDesc>
     <encodingDesc>
@@ -84,6 +84,7 @@
       </person>
       <person xml:id="ritchie">
         <persName><forename>Dennis</forename> <surname>Ritchie</surname></persName>
+        <idno type="Wikidata">https://www.wikidata.org/entity/Q45575</idno>
         <idno type="VIAF">http://viaf.org/viaf/616522</idno>
       </person>
       <person xml:id="diamond">
@@ -91,11 +92,22 @@
       </person>
     </listPerson>
     <listOrg>
-      <org xml:id="uh">
+      <org type="university" xml:id="uh">
         <orgName>University of Helsinki</orgName>
         <idno type="Wikidata">https://www.wikidata.org/entity/Q28695</idno>
       </org>
+      <org type="university" xml:id="vu">
+        <orgName>Vrije Universiteit Amsterdam</orgName>
+      </org>
+      <org xml:id="fsf">
+        <orgName>Free Software Foundation</orgName>
+      </org>
     </listOrg>
+    <listPlace>
+      <place xml:id="helsinki">
+        <placeName>Helsinki</placeName>
+      </place>
+    </listPlace>
     <listObject>
       <object type="software" xml:id="linux_kernel">
         <objectIdentifier>
@@ -161,28 +173,40 @@
       </event>
     </listEvent>
     <listRelation>
-      <relation name="creatorOf" active="#torvalds" passive="#linux_kernel"/>
-      <relation name="creatorOf" active="#tanenbaum" passive="#minix"/>
-      <relation name="creatorOf" active="#thompson" passive="#unix"/>
-      <relation name="creatorOf" active="#ritchie" passive="#unix"/>
-      <relation name="authorOf" active="#stallman" passive="#gpl"/>
-      <relation name="authorOf" active="#torvalds" passive="#just_for_fun"/>
-      <relation name="authorOf" active="#diamond" passive="#just_for_fun"/>
-      <relation name="authorOf" active="#torvalds" passive="#announcement_1991"/>
-      <relation name="authorOf" active="#torvalds" passive="#release_notes_012"/>
-      <relation name="authorOf" active="#tanenbaum" passive="#linux_is_obsolete"/>
-      <relation name="studiedAt" active="#torvalds" passive="#uh"/>
-      <relation name="announces" active="#announcement_1991" passive="#linux_kernel"/>
-      <relation name="announcesLicence" active="#release_notes_012" passive="#gpl"/>
-      <relation name="licensedUnder" active="#linux_kernel" passive="#gpl"/>
-      <relation name="developedOn" active="#linux_kernel" passive="#minix"/>
-      <relation name="modelledOn" active="#minix" passive="#unix"/>
-      <relation name="participantIn" active="#torvalds" passive="#debate_1992"/>
-      <relation name="participantIn" active="#tanenbaum" passive="#debate_1992"/>
-      <relation name="openedBy" active="#debate_1992" passive="#linux_is_obsolete"/>
-      <relation name="about" active="#debate_1992" passive="#linux_kernel"/>
-      <relation name="about" active="#debate_1992" passive="#c_kernel_arch"/>
-      <relation name="about" active="#gpl" passive="#c_copyleft"/>
+      <relation name="about" ref="https://schema.org/about" active="#article" passive="#linux_kernel"/>
+      <relation name="mentions" ref="https://schema.org/mentions" active="#article" passive="#debate_1992"/>
+      <relation name="includesQuotationFrom" ref="http://purl.org/spar/cito/includesQuotationFrom" active="#article" passive="#announcement_1991"/>
+      <relation name="subject" ref="http://purl.org/dc/terms/subject" active="#article" passive="#c_os"/>
+      <relation name="subject" ref="http://purl.org/dc/terms/subject" active="#article" passive="#c_free_software"/>
+      <relation name="subject" ref="http://purl.org/dc/terms/subject" active="#article" passive="#c_open_source"/>
+      <relation name="hasHistoricalBackground" ref="https://example.org/history-of-linux/ontology#hasHistoricalBackground" active="#article" passive="#unix"/>
+      <relation name="creator" ref="http://purl.org/dc/terms/creator" active="#linux_kernel" passive="#torvalds"/>
+      <relation name="creator" ref="http://purl.org/dc/terms/creator" active="#minix" passive="#tanenbaum"/>
+      <relation name="creator" ref="http://purl.org/dc/terms/creator" active="#unix" passive="#thompson"/>
+      <relation name="creator" ref="http://purl.org/dc/terms/creator" active="#unix" passive="#ritchie"/>
+      <relation name="creator" ref="http://purl.org/dc/terms/creator" active="#gpl" passive="#stallman"/>
+      <relation name="creator" ref="http://purl.org/dc/terms/creator" active="#just_for_fun" passive="#torvalds"/>
+      <relation name="creator" ref="http://purl.org/dc/terms/creator" active="#just_for_fun" passive="#diamond"/>
+      <relation name="creator" ref="http://purl.org/dc/terms/creator" active="#announcement_1991" passive="#torvalds"/>
+      <relation name="creator" ref="http://purl.org/dc/terms/creator" active="#release_notes_012" passive="#torvalds"/>
+      <relation name="creator" ref="http://purl.org/dc/terms/creator" active="#linux_is_obsolete" passive="#tanenbaum"/>
+      <relation name="alumniOf" ref="https://schema.org/alumniOf" active="#torvalds" passive="#uh"/>
+      <relation name="wasPresentAt" ref="http://www.europeana.eu/schemas/edm/wasPresentAt" active="#torvalds" passive="#debate_1992"/>
+      <relation name="wasPresentAt" ref="http://www.europeana.eu/schemas/edm/wasPresentAt" active="#tanenbaum" passive="#debate_1992"/>
+      <relation name="announces" ref="https://example.org/history-of-linux/ontology#announces" active="#announcement_1991" passive="#linux_kernel"/>
+      <relation name="announcesAdoptionOf" ref="https://example.org/history-of-linux/ontology#announcesAdoptionOf" active="#release_notes_012" passive="#gpl"/>
+      <relation name="license" ref="http://purl.org/dc/terms/license" active="#linux_kernel" passive="#gpl"/>
+      <relation name="developedOn" ref="https://example.org/history-of-linux/ontology#developedOn" active="#linux_kernel" passive="#minix"/>
+      <relation name="wasInfluencedBy" ref="http://www.w3.org/ns/prov#wasInfluencedBy" active="#minix" passive="#unix"/>
+      <relation name="wasOpenedBy" ref="https://example.org/history-of-linux/ontology#wasOpenedBy" active="#debate_1992" passive="#linux_is_obsolete"/>
+      <relation name="about" ref="https://schema.org/about" active="#debate_1992" passive="#linux_kernel"/>
+      <relation name="about" ref="https://schema.org/about" active="#debate_1992" passive="#c_kernel_arch"/>
+      <relation name="subject" ref="http://purl.org/dc/terms/subject" active="#gpl" passive="#c_copyleft"/>
+      <relation name="location" ref="https://schema.org/location" active="#uh" passive="#helsinki"/>
+      <relation name="affiliation" ref="https://schema.org/affiliation" active="#tanenbaum" passive="#vu"/>
+      <relation name="founder" ref="https://schema.org/founder" active="#fsf" passive="#stallman"/>
+      <relation name="publisher" ref="http://purl.org/dc/terms/publisher" active="#gpl" passive="#fsf"/>
+      <relation name="related" ref="http://www.w3.org/2004/02/skos/core#related" active="#c_copyleft" passive="#c_free_software"/>
     </listRelation>
   </standOff>
   <text>

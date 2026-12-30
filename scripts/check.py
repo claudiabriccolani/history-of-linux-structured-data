@@ -4,7 +4,8 @@
 2. The text of the HTML edition matches the TEI body and back. Text the
    stylesheet generates itself (class="gen") is left out of the comparison.
 3. rdf/dataset.ttl and rdf/dataset.rdf parse, hold the same graph, and
-   contain one triple for every <relation> of the TEI.
+   contain one triple for every <relation> of the TEI. No authority
+   identifier ends up inside a literal (for example skos:definition).
 4. No placeholder text is left in the repository.
 5. No internal link or image of index.html or the HTML edition is broken.
 6. The entity table and the counts in index.html match the files.
@@ -23,9 +24,9 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from lxml import etree, html
-from rdflib import Graph, URIRef
+from rdflib import Graph, Literal, URIRef
 from rdflib.compare import isomorphic
-from rdflib.namespace import OWL
+from rdflib.namespace import OWL, SKOS
 
 ROOT = Path(__file__).resolve().parent.parent
 TEI_FILE = ROOT / "tei" / "history_of_linux.xml"
@@ -37,6 +38,8 @@ RDF_FILE = ROOT / "rdf" / "dataset.rdf"
 BASE = "https://claudiabriccolani.github.io/history-of-linux-structured-data/"
 NS = {"tei": "http://www.tei-c.org/ns/1.0"}
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
+
+AUTHORITIES = ("Wikidata", "VIAF", "GeoNames", "LCSH")
 
 # Built in pieces so that this file does not match its own search
 PLACEHOLDERS = ["example" + ".org", "[Your" + " name]", "TO" + "DO"]
@@ -107,7 +110,7 @@ def tei_entities(tei):
         else:
             label = TYPE_LABELS[tag]
         ids = [normalise(i.text) for i in element.iterfind(".//tei:idno", NS)
-               if i.get("type") in ("Wikidata", "VIAF")]
+               if i.get("type") in AUTHORITIES]
         entities.append((element.get(XML_ID), normalise("".join(name.itertext())), label, ids))
     return entities
 
@@ -138,6 +141,7 @@ def stats(tei, graph):
         "relations": len(tei.findall(".//tei:listRelation/tei:relation", NS)),
         "triples": len(graph),
         "sameas": len(list(graph.triples((None, OWL.sameAs, None)))),
+        "exactmatch": len(list(graph.triples((None, SKOS.exactMatch, None)))),
     }
     for label, count in Counter(e[2].split(" (")[0] for e in entities).items():
         values["entities-" + label.lower()] = count
@@ -202,6 +206,11 @@ def check_rdf(tei):
             missing.append(relation.get("name") + " " + relation.get("active") + " " + relation.get("passive"))
     report(not missing, f"All {len(relations)} TEI relations are triples in dataset.ttl"
            + (f"; missing: {missing}" if missing else ""))
+
+    idnos = {normalise(i.text) for i in tei.iterfind(".//tei:idno", NS) if i.get("type") in AUTHORITIES}
+    leaked = [f"{s} {p}" for s, p, o in turtle if isinstance(o, Literal) and any(v in o for v in idnos)]
+    report(not leaked, f"No literal in dataset.ttl contains one of the {len(idnos)} authority identifiers"
+           + (f"; found in: {leaked}" if leaked else ""))
     return turtle
 
 

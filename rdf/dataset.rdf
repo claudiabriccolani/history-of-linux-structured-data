@@ -12,45 +12,6 @@
    xmlns:schema="https://schema.org/"
    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
 >
-  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/event/debate-1992">
-    <rdf:type rdf:resource="http://www.europeana.eu/schemas/edm/Event"/>
-    <dcterms:title>Tanenbaum–Torvalds debate</dcterms:title>
-    <dcterms:date rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1992-01-29</dcterms:date>
-    <dcterms:description xml:lang="en">Public debate about the structure of the Linux kernel, opened by the post "LINUX is obsolete".</dcterms:description>
-    <hol:wasOpenedBy rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/document/linux-is-obsolete"/>
-    <schema:about rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/software/linux-kernel"/>
-    <schema:about rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/concept/kernel-arch"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/software/linux-kernel">
-    <rdf:type rdf:resource="http://purl.org/spar/fabio/ComputerProgram"/>
-    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q14579"/>
-    <dcterms:title>Linux kernel</dcterms:title>
-    <dcterms:description xml:lang="en">Operating system kernel begun by Linus Torvalds in 1991</dcterms:description>
-    <dcterms:creator rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/person/torvalds"/>
-    <dcterms:license rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/document/gpl"/>
-    <hol:developedOn rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/software/minix"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/person/stallman">
-    <rdf:type rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
-    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q7439"/>
-    <owl:sameAs rdf:resource="http://viaf.org/viaf/172877655"/>
-    <foaf:name>Richard Stallman</foaf:name>
-    <schema:birthDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1953-03-16</schema:birthDate>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/concept/open-source">
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <skos:inScheme rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/concept/concepts"/>
-    <skos:prefLabel xml:lang="en">Open source software</skos:prefLabel>
-    <skos:definition xml:lang="en">software with publicly available and reusable source code</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/document/gpl">
-    <rdf:type rdf:resource="http://purl.org/dc/terms/LicenseDocument"/>
-    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q7603"/>
-    <dcterms:title>GNU General Public License</dcterms:title>
-    <dcterms:creator rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/person/stallman"/>
-    <dcterms:subject rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/concept/copyleft"/>
-    <dcterms:publisher rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/organization/fsf"/>
-  </rdf:Description>
   <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/article/article">
     <rdf:type rdf:resource="http://purl.org/spar/fabio/WikipediaEntry"/>
     <dcterms:title>History of Linux</dcterms:title>
@@ -64,27 +25,38 @@
     <dcterms:subject rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/concept/open-source"/>
     <hol:hasHistoricalBackground rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/software/unix"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/concept/free-software">
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <skos:inScheme rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/concept/concepts"/>
-    <skos:prefLabel xml:lang="en">Free software</skos:prefLabel>
-    <skos:definition xml:lang="en">software that users may run, study, share and modify</skos:definition>
+  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/organization/uh">
+    <rdf:type rdf:resource="https://schema.org/CollegeOrUniversity"/>
+    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q28695"/>
+    <schema:name>University of Helsinki</schema:name>
+    <schema:location rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/place/helsinki"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/software/unix">
-    <rdf:type rdf:resource="http://purl.org/spar/fabio/ComputerProgram"/>
-    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q11368"/>
-    <dcterms:title>Unix</dcterms:title>
-    <dcterms:description xml:lang="en">Operating system conceived at AT&amp;T Bell Laboratories in 1969</dcterms:description>
-    <dcterms:creator rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/person/thompson"/>
-    <dcterms:creator rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/person/ritchie"/>
+  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/person/tanenbaum">
+    <rdf:type rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
+    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q92621"/>
+    <owl:sameAs rdf:resource="http://viaf.org/viaf/108789370"/>
+    <foaf:name>Andrew S. Tanenbaum</foaf:name>
+    <schema:birthDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1944-03-16</schema:birthDate>
+    <edm:wasPresentAt rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/event/debate-1992"/>
+    <schema:affiliation rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/organization/vu"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/software/minix">
-    <rdf:type rdf:resource="http://purl.org/spar/fabio/ComputerProgram"/>
-    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q187906"/>
-    <dcterms:title>MINIX</dcterms:title>
-    <dcterms:description xml:lang="en">Unix-like system for academic use, released in 1987</dcterms:description>
-    <dcterms:creator rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/person/tanenbaum"/>
-    <prov:wasInfluencedBy rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/software/unix"/>
+  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/document/gpl">
+    <rdf:type rdf:resource="http://purl.org/dc/terms/LicenseDocument"/>
+    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q7603"/>
+    <dcterms:title>GNU General Public License</dcterms:title>
+    <dcterms:creator rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/person/stallman"/>
+    <dcterms:subject rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/concept/copyleft"/>
+    <dcterms:publisher rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/organization/fsf"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/dataset">
+    <rdf:type rdf:resource="http://www.w3.org/ns/dcat#Dataset"/>
+    <dcterms:title xml:lang="en">History of Linux: RDF dataset</dcterms:title>
+    <dcterms:creator rdf:nodeID="N294faeebbffc4366b69e2532e5913102"/>
+    <dcterms:license rdf:resource="https://creativecommons.org/licenses/by-sa/4.0/"/>
+    <dcterms:source rdf:resource="https://en.wikipedia.org/wiki/History_of_Linux"/>
+    <dcterms:source rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/tei/history_of_linux.xml"/>
+    <dcterms:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#gYear">2026</dcterms:issued>
+    <dcterms:conformsTo rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/ontology"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/document/announcement-1991">
     <rdf:type rdf:resource="http://rdfs.org/sioc/ns#Post"/>
@@ -95,10 +67,102 @@
     <dcterms:creator rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/person/torvalds"/>
     <hol:announces rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/software/linux-kernel"/>
   </rdf:Description>
+  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/person/torvalds">
+    <rdf:type rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
+    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q34253"/>
+    <owl:sameAs rdf:resource="http://viaf.org/viaf/85515270"/>
+    <foaf:name>Linus Torvalds</foaf:name>
+    <schema:birthDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1969-12-28</schema:birthDate>
+    <schema:alumniOf rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/organization/uh"/>
+    <edm:wasPresentAt rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/event/debate-1992"/>
+  </rdf:Description>
   <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/organization/fsf">
     <rdf:type rdf:resource="http://xmlns.com/foaf/0.1/Organization"/>
+    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q48413"/>
+    <owl:sameAs rdf:resource="http://viaf.org/viaf/142187521"/>
     <foaf:name>Free Software Foundation</foaf:name>
     <schema:founder rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/person/stallman"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/software/linux-kernel">
+    <rdf:type rdf:resource="http://purl.org/spar/fabio/ComputerProgram"/>
+    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q14579"/>
+    <dcterms:title>Linux kernel</dcterms:title>
+    <dcterms:description xml:lang="en">Operating system kernel begun by Linus Torvalds in 1991</dcterms:description>
+    <dcterms:creator rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/person/torvalds"/>
+    <dcterms:license rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/document/gpl"/>
+    <hol:developedOn rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/software/minix"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/concept/open-source">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:exactMatch rdf:resource="http://www.wikidata.org/entity/Q1130645"/>
+    <skos:inScheme rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/concept/concepts"/>
+    <skos:prefLabel xml:lang="en">Open source software</skos:prefLabel>
+    <skos:definition xml:lang="en">software with publicly available and reusable source code</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/concept/kernel-arch">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:inScheme rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/concept/concepts"/>
+    <skos:prefLabel xml:lang="en">Kernel architecture</skos:prefLabel>
+    <skos:definition xml:lang="en">the contrast between monolithic kernels and microkernels</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/person/ritchie">
+    <rdf:type rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
+    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q45575"/>
+    <owl:sameAs rdf:resource="http://viaf.org/viaf/616522"/>
+    <foaf:name>Dennis Ritchie</foaf:name>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/software/unix">
+    <rdf:type rdf:resource="http://purl.org/spar/fabio/ComputerProgram"/>
+    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q11368"/>
+    <dcterms:title>Unix</dcterms:title>
+    <dcterms:description xml:lang="en">Operating system conceived at AT&amp;T Bell Laboratories in 1969</dcterms:description>
+    <dcterms:creator rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/person/thompson"/>
+    <dcterms:creator rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/person/ritchie"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/event/debate-1992">
+    <rdf:type rdf:resource="http://www.europeana.eu/schemas/edm/Event"/>
+    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q1576065"/>
+    <dcterms:title>Tanenbaum–Torvalds debate</dcterms:title>
+    <dcterms:date rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1992-01-29</dcterms:date>
+    <dcterms:description xml:lang="en">Public debate about the structure of the Linux kernel, opened by the post "LINUX is obsolete".</dcterms:description>
+    <hol:wasOpenedBy rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/document/linux-is-obsolete"/>
+    <schema:about rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/software/linux-kernel"/>
+    <schema:about rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/concept/kernel-arch"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/concept/concepts">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q9135"/>
+    <owl:sameAs rdf:resource="http://id.loc.gov/authorities/subjects/sh85094982"/>
+    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q341"/>
+    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q1130645"/>
+    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q133475"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/document/release-notes-012">
+    <rdf:type rdf:resource="http://purl.org/spar/fabio/Expression"/>
+    <dcterms:title>RELEASE NOTES FOR LINUX v0.12</dcterms:title>
+    <dcterms:date rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1992-01-05</dcterms:date>
+    <rdfs:seeAlso rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/html/history_of_linux.html#ref23"/>
+    <dcterms:creator rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/person/torvalds"/>
+    <hol:announcesAdoptionOf rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/document/gpl"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/concept/copyleft">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:exactMatch rdf:resource="http://www.wikidata.org/entity/Q133475"/>
+    <skos:inScheme rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/concept/concepts"/>
+    <skos:prefLabel xml:lang="en">Copyleft</skos:prefLabel>
+    <skos:definition xml:lang="en">licensing that keeps derivative works under the same freedoms</skos:definition>
+    <skos:related rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/concept/free-software"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N294faeebbffc4366b69e2532e5913102">
+    <rdf:type rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
+    <foaf:name>Claudia Briccolani</foaf:name>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/concept/free-software">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:exactMatch rdf:resource="http://www.wikidata.org/entity/Q341"/>
+    <skos:inScheme rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/concept/concepts"/>
+    <skos:prefLabel xml:lang="en">Free software</skos:prefLabel>
+    <skos:definition xml:lang="en">software that users may run, study, share and modify</skos:definition>
   </rdf:Description>
   <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/person/thompson">
     <rdf:type rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
@@ -106,18 +170,46 @@
     <owl:sameAs rdf:resource="http://viaf.org/viaf/103083869"/>
     <foaf:name>Ken Thompson</foaf:name>
   </rdf:Description>
-  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/dataset">
-    <rdf:type rdf:resource="http://www.w3.org/ns/dcat#Dataset"/>
-    <dcterms:title xml:lang="en">History of Linux: RDF dataset</dcterms:title>
-    <dcterms:creator rdf:nodeID="N55628074cd4a40d991905b210e0c5eae"/>
-    <dcterms:license rdf:resource="https://creativecommons.org/licenses/by-sa/4.0/"/>
-    <dcterms:source rdf:resource="https://en.wikipedia.org/wiki/History_of_Linux"/>
-    <dcterms:source rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/tei/history_of_linux.xml"/>
-    <dcterms:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#gYear">2026</dcterms:issued>
-    <dcterms:conformsTo rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/ontology"/>
+  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/concept/os">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:exactMatch rdf:resource="http://www.wikidata.org/entity/Q9135"/>
+    <skos:exactMatch rdf:resource="http://id.loc.gov/authorities/subjects/sh85094982"/>
+    <skos:inScheme rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/concept/concepts"/>
+    <skos:prefLabel xml:lang="en">Operating systems</skos:prefLabel>
+    <skos:definition xml:lang="en">system software managing hardware and programs</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/document/linux-is-obsolete">
+    <rdf:type rdf:resource="http://rdfs.org/sioc/ns#Post"/>
+    <dcterms:title>LINUX is obsolete</dcterms:title>
+    <dcterms:date rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1992-01-29</dcterms:date>
+    <hol:postedIn>comp.os.minix</hol:postedIn>
+    <rdfs:seeAlso rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/html/history_of_linux.html#ref42"/>
+    <dcterms:creator rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/person/tanenbaum"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/person/stallman">
+    <rdf:type rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
+    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q7439"/>
+    <owl:sameAs rdf:resource="http://viaf.org/viaf/172877655"/>
+    <foaf:name>Richard Stallman</foaf:name>
+    <schema:birthDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1953-03-16</schema:birthDate>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/organization/vu">
+    <rdf:type rdf:resource="https://schema.org/CollegeOrUniversity"/>
+    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q1065414"/>
+    <schema:name>Vrije Universiteit Amsterdam</schema:name>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/software/minix">
+    <rdf:type rdf:resource="http://purl.org/spar/fabio/ComputerProgram"/>
+    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q187906"/>
+    <dcterms:title>MINIX</dcterms:title>
+    <dcterms:description xml:lang="en">Unix-like system for academic use, released in 1987</dcterms:description>
+    <dcterms:creator rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/person/tanenbaum"/>
+    <prov:wasInfluencedBy rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/software/unix"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/place/helsinki">
     <rdf:type rdf:resource="https://schema.org/Place"/>
+    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q1757"/>
+    <owl:sameAs rdf:resource="https://sws.geonames.org/658225/"/>
     <schema:name>Helsinki</schema:name>
   </rdf:Description>
   <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/document/just-for-fun">
@@ -129,84 +221,8 @@
     <dcterms:creator rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/person/torvalds"/>
     <dcterms:creator rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/person/diamond"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/person/tanenbaum">
-    <rdf:type rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
-    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q92621"/>
-    <owl:sameAs rdf:resource="http://viaf.org/viaf/108789370"/>
-    <foaf:name>Andrew S. Tanenbaum</foaf:name>
-    <schema:birthDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1944-03-16</schema:birthDate>
-    <edm:wasPresentAt rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/event/debate-1992"/>
-    <schema:affiliation rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/organization/vu"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N55628074cd4a40d991905b210e0c5eae">
-    <rdf:type rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
-    <foaf:name>Claudia Briccolani</foaf:name>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/document/linux-is-obsolete">
-    <rdf:type rdf:resource="http://rdfs.org/sioc/ns#Post"/>
-    <dcterms:title>LINUX is obsolete</dcterms:title>
-    <dcterms:date rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1992-01-29</dcterms:date>
-    <hol:postedIn>comp.os.minix</hol:postedIn>
-    <rdfs:seeAlso rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/html/history_of_linux.html#ref42"/>
-    <dcterms:creator rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/person/tanenbaum"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/organization/vu">
-    <rdf:type rdf:resource="https://schema.org/CollegeOrUniversity"/>
-    <schema:name>Vrije Universiteit Amsterdam</schema:name>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/organization/uh">
-    <rdf:type rdf:resource="https://schema.org/CollegeOrUniversity"/>
-    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q28695"/>
-    <schema:name>University of Helsinki</schema:name>
-    <schema:location rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/place/helsinki"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/person/torvalds">
-    <rdf:type rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
-    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q34253"/>
-    <owl:sameAs rdf:resource="http://viaf.org/viaf/85515270"/>
-    <foaf:name>Linus Torvalds</foaf:name>
-    <schema:birthDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1969-12-28</schema:birthDate>
-    <schema:alumniOf rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/organization/uh"/>
-    <edm:wasPresentAt rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/event/debate-1992"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/concept/concepts">
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/document/release-notes-012">
-    <rdf:type rdf:resource="http://purl.org/spar/fabio/Expression"/>
-    <dcterms:title>RELEASE NOTES FOR LINUX v0.12</dcterms:title>
-    <dcterms:date rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1992-01-05</dcterms:date>
-    <rdfs:seeAlso rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/html/history_of_linux.html#ref23"/>
-    <dcterms:creator rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/person/torvalds"/>
-    <hol:announcesAdoptionOf rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/document/gpl"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/concept/kernel-arch">
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <skos:inScheme rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/concept/concepts"/>
-    <skos:prefLabel xml:lang="en">Kernel architecture</skos:prefLabel>
-    <skos:definition xml:lang="en">the contrast between monolithic kernels and microkernels</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/concept/os">
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <skos:inScheme rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/concept/concepts"/>
-    <skos:prefLabel xml:lang="en">Operating systems</skos:prefLabel>
-    <skos:definition xml:lang="en">system software managing hardware and programs</skos:definition>
-  </rdf:Description>
   <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/person/diamond">
     <rdf:type rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
     <foaf:name>David Diamond</foaf:name>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/person/ritchie">
-    <rdf:type rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
-    <owl:sameAs rdf:resource="http://www.wikidata.org/entity/Q45575"/>
-    <owl:sameAs rdf:resource="http://viaf.org/viaf/616522"/>
-    <foaf:name>Dennis Ritchie</foaf:name>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://claudiabriccolani.github.io/history-of-linux-structured-data/concept/copyleft">
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <skos:inScheme rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/concept/concepts"/>
-    <skos:prefLabel xml:lang="en">Copyleft</skos:prefLabel>
-    <skos:definition xml:lang="en">licensing that keeps derivative works under the same freedoms</skos:definition>
-    <skos:related rdf:resource="https://claudiabriccolani.github.io/history-of-linux-structured-data/concept/free-software"/>
   </rdf:Description>
 </rdf:RDF>

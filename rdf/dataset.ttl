@@ -60,6 +60,7 @@ document:release-notes-012 a fabio:Expression ;
 
 concept:copyleft a skos:Concept ;
     skos:definition "licensing that keeps derivative works under the same freedoms"@en ;
+    skos:exactMatch <http://www.wikidata.org/entity/Q133475> ;
     skos:inScheme concept:concepts ;
     skos:prefLabel "Copyleft"@en ;
     skos:related concept:free-software .
@@ -71,11 +72,14 @@ concept:kernel-arch a skos:Concept ;
 
 concept:open-source a skos:Concept ;
     skos:definition "software with publicly available and reusable source code"@en ;
+    skos:exactMatch <http://www.wikidata.org/entity/Q1130645> ;
     skos:inScheme concept:concepts ;
     skos:prefLabel "Open source software"@en .
 
 concept:os a skos:Concept ;
     skos:definition "system software managing hardware and programs"@en ;
+    skos:exactMatch <http://id.loc.gov/authorities/subjects/sh85094982>,
+        <http://www.wikidata.org/entity/Q9135> ;
     skos:inScheme concept:concepts ;
     skos:prefLabel "Operating systems"@en .
 
@@ -95,6 +99,8 @@ document:linux-is-obsolete a sioc:Post ;
     hol:postedIn "comp.os.minix" .
 
 organization:fsf a foaf:Organization ;
+    owl:sameAs <http://viaf.org/viaf/142187521>,
+        <http://www.wikidata.org/entity/Q48413> ;
     foaf:name "Free Software Foundation" ;
     schema:founder person:stallman .
 
@@ -104,6 +110,7 @@ organization:uh a schema:CollegeOrUniversity ;
     schema:name "University of Helsinki" .
 
 organization:vu a schema:CollegeOrUniversity ;
+    owl:sameAs <http://www.wikidata.org/entity/Q1065414> ;
     schema:name "Vrije Universiteit Amsterdam" .
 
 person:diamond a foaf:Person ;
@@ -120,6 +127,8 @@ person:thompson a foaf:Person ;
     foaf:name "Ken Thompson" .
 
 place:helsinki a schema:Place ;
+    owl:sameAs <http://www.wikidata.org/entity/Q1757>,
+        <https://sws.geonames.org/658225/> ;
     schema:name "Helsinki" .
 
 software:minix a fabio:ComputerProgram ;
@@ -131,6 +140,7 @@ software:minix a fabio:ComputerProgram ;
 
 concept:free-software a skos:Concept ;
     skos:definition "software that users may run, study, share and modify"@en ;
+    skos:exactMatch <http://www.wikidata.org/entity/Q341> ;
     skos:inScheme concept:concepts ;
     skos:prefLabel "Free software"@en .
 
@@ -166,6 +176,7 @@ event:debate-1992 a edm:Event ;
     dcterms:date "1992-01-29"^^xsd:date ;
     dcterms:description "Public debate about the structure of the Linux kernel, opened by the post \"LINUX is obsolete\"."@en ;
     dcterms:title "Tanenbaum–Torvalds debate" ;
+    owl:sameAs <http://www.wikidata.org/entity/Q1576065> ;
     hol:wasOpenedBy document:linux-is-obsolete ;
     schema:about concept:kernel-arch,
         software:linux-kernel .
@@ -186,5 +197,10 @@ person:torvalds a foaf:Person ;
     schema:alumniOf organization:uh ;
     schema:birthDate "1969-12-28"^^xsd:date .
 
-concept:concepts a skos:ConceptScheme .
+concept:concepts a skos:ConceptScheme ;
+    owl:sameAs <http://id.loc.gov/authorities/subjects/sh85094982>,
+        <http://www.wikidata.org/entity/Q1130645>,
+        <http://www.wikidata.org/entity/Q133475>,
+        <http://www.wikidata.org/entity/Q341>,
+        <http://www.wikidata.org/entity/Q9135> .
 

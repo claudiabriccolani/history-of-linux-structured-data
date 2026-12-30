@@ -31,16 +31,21 @@
       <classDecl>
         <taxonomy xml:id="concepts">
           <category xml:id="c_os">
-            <catDesc><term>Operating systems</term>: system software managing hardware and programs</catDesc>
+            <catDesc><term>Operating systems</term>: system software managing hardware and programs
+              <idno type="Wikidata">https://www.wikidata.org/entity/Q9135</idno>
+              <idno type="LCSH">http://id.loc.gov/authorities/subjects/sh85094982</idno></catDesc>
           </category>
           <category xml:id="c_free_software">
-            <catDesc><term>Free software</term>: software that users may run, study, share and modify</catDesc>
+            <catDesc><term>Free software</term>: software that users may run, study, share and modify
+              <idno type="Wikidata">https://www.wikidata.org/entity/Q341</idno></catDesc>
           </category>
           <category xml:id="c_open_source">
-            <catDesc><term>Open source software</term>: software with publicly available and reusable source code</catDesc>
+            <catDesc><term>Open source software</term>: software with publicly available and reusable source code
+              <idno type="Wikidata">https://www.wikidata.org/entity/Q1130645</idno></catDesc>
           </category>
           <category xml:id="c_copyleft">
-            <catDesc><term>Copyleft</term>: licensing that keeps derivative works under the same freedoms</catDesc>
+            <catDesc><term>Copyleft</term>: licensing that keeps derivative works under the same freedoms
+              <idno type="Wikidata">https://www.wikidata.org/entity/Q133475</idno></catDesc>
           </category>
           <category xml:id="c_kernel_arch">
             <catDesc><term>Kernel architecture</term>: the contrast between monolithic kernels and microkernels</catDesc>
@@ -98,14 +103,19 @@
       </org>
       <org type="university" xml:id="vu">
         <orgName>Vrije Universiteit Amsterdam</orgName>
+        <idno type="Wikidata">https://www.wikidata.org/entity/Q1065414</idno>
       </org>
       <org xml:id="fsf">
         <orgName>Free Software Foundation</orgName>
+        <idno type="Wikidata">https://www.wikidata.org/entity/Q48413</idno>
+        <idno type="VIAF">http://viaf.org/viaf/142187521</idno>
       </org>
     </listOrg>
     <listPlace>
       <place xml:id="helsinki">
         <placeName>Helsinki</placeName>
+        <idno type="Wikidata">https://www.wikidata.org/entity/Q1757</idno>
+        <idno type="GeoNames">https://sws.geonames.org/658225/</idno>
       </place>
     </listPlace>
     <listObject>
@@ -170,6 +180,7 @@
       <event xml:id="debate_1992" from="1992-01-29">
         <label>Tanenbaum–Torvalds debate</label>
         <desc>Public debate about the structure of the Linux kernel, opened by the post "LINUX is obsolete".</desc>
+        <idno type="Wikidata">https://www.wikidata.org/entity/Q1576065</idno>
       </event>
     </listEvent>
     <listRelation>

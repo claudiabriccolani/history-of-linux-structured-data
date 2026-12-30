@@ -296,7 +296,8 @@
 
   <xsl:template match="*" mode="index">
     <xsl:variable name="cat"><xsl:apply-templates select="." mode="cat"/></xsl:variable>
-    <xsl:variable name="ids" select=".//tei:idno[@type='Wikidata' or @type='VIAF']"/>
+    <xsl:variable name="ids" select=".//tei:idno[@type='Wikidata' or @type='VIAF'
+        or @type='GeoNames' or @type='LCSH']"/>
     <tr id="ent-{@xml:id}">
       <td><span class="ent ent-{$cat}"><xsl:apply-templates select="." mode="name"/></span></td>
       <td><xsl:apply-templates select="." mode="label"/></td>
@@ -310,8 +311,14 @@
               <xsl:when test="@type = 'Wikidata'">
                 <xsl:value-of select="substring-after(., '/entity/')"/>
               </xsl:when>
-              <xsl:otherwise>
+              <xsl:when test="@type = 'VIAF'">
                 <xsl:value-of select="substring-after(., '/viaf/')"/>
+              </xsl:when>
+              <xsl:when test="@type = 'GeoNames'">
+                <xsl:value-of select="substring-before(substring-after(., 'geonames.org/'), '/')"/>
+              </xsl:when>
+              <xsl:otherwise>
+                <xsl:value-of select="substring-after(., '/subjects/')"/>
               </xsl:otherwise>
             </xsl:choose>
           </a>

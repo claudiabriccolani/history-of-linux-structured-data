@@ -11,7 +11,8 @@ they all come from the TEI file.
   without the "c_" prefix and with hyphens instead of underscores.
 - Relations: each <relation> becomes one triple, with @active as
   subject, @ref as predicate and @passive as object.
-- idno type="Wikidata" or "VIAF" becomes owl:sameAs.
+- idno type="Wikidata", "VIAF", "GeoNames" or "LCSH" becomes owl:sameAs,
+  or skos:exactMatch for concepts.
 
 Usage (from the repository root):
     python scripts/tei2rdf.py
@@ -40,6 +41,8 @@ CITO = Namespace("http://purl.org/spar/cito/")
 SIOC = Namespace("http://rdfs.org/sioc/ns#")
 EDM = Namespace("http://www.europeana.eu/schemas/edm/")
 HOL = Namespace(BASE + "ontology#")
+
+AUTHORITIES = ("Wikidata", "VIAF", "GeoNames", "LCSH")
 
 CATEGORIES = ["article", "person", "organization", "place", "software", "document", "event", "concept"]
 
@@ -95,15 +98,15 @@ class Converter:
     def add(self, *triple):
         self.graph.add(triple)
 
-    def entity(self, category, element, rdf_class):
+    def entity(self, category, element, rdf_class, match=OWL.sameAs):
         xml_id = element.get(XML_ID)
         name = xml_id.removeprefix("c_").replace("_", "-")
         uri = URIRef(f"{BASE}{category}/{name}")
         self.uris[xml_id] = uri
         self.add(uri, RDF.type, rdf_class)
         for idno in element.iterfind(".//tei:idno", NS):
-            if idno.get("type") in ("Wikidata", "VIAF"):
-                self.add(uri, OWL.sameAs, authority_uri(idno))
+            if idno.get("type") in AUTHORITIES:
+                self.add(uri, match, authority_uri(idno))
         return uri
 
     def add_date(self, uri, element):
@@ -192,12 +195,17 @@ class Converter:
         taxonomy = self.find(".//tei:classDecl/tei:taxonomy")
         scheme = self.entity("concept", taxonomy, SKOS.ConceptScheme)
         for category in taxonomy.iterfind("tei:category", NS):
-            uri = self.entity("concept", category, SKOS.Concept)
+            # A concept is not the same resource as a Wikidata item or an
+            # LCSH heading, only an equivalent one: skos:exactMatch.
+            uri = self.entity("concept", category, SKOS.Concept, match=SKOS.exactMatch)
             self.add(uri, SKOS.inScheme, scheme)
             cat_desc = self.find("tei:catDesc", category)
             term = self.find("tei:term", cat_desc)
-            # catDesc reads "<term>Label</term>: definition"
-            definition = text(cat_desc).removeprefix(text(term)).lstrip(": ")
+            # catDesc reads "<term>Label</term>: definition <idno>...</idno>";
+            # the identifiers are not part of the definition.
+            description = " ".join("".join(cat_desc.xpath(
+                "text() | *[not(self::tei:idno)]//text()", namespaces=NS)).split())
+            definition = description.removeprefix(text(term)).lstrip(": ")
             self.add(uri, SKOS.prefLabel, Literal(text(term), lang="en"))
             self.add(uri, SKOS.definition, Literal(definition, lang="en"))
 

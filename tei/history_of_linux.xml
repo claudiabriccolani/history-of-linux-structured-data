@@ -7,11 +7,11 @@
         <author>Wikipedia contributors</author>
         <respStmt>
           <resp>TEI encoding</resp>
-          <name>[Your name]</name>
+          <name>Claudia Briccolani</name>
         </respStmt>
       </titleStmt>
       <publicationStmt>
-        <publisher>[Your name]</publisher>
+        <publisher>Claudia Briccolani</publisher>
         <date when="2026">2026</date>
         <availability>
           <licence target="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0, as the source article</licence>
@@ -179,7 +179,7 @@
       <relation name="subject" ref="http://purl.org/dc/terms/subject" active="#article" passive="#c_os"/>
       <relation name="subject" ref="http://purl.org/dc/terms/subject" active="#article" passive="#c_free_software"/>
       <relation name="subject" ref="http://purl.org/dc/terms/subject" active="#article" passive="#c_open_source"/>
-      <relation name="hasHistoricalBackground" ref="https://example.org/history-of-linux/ontology#hasHistoricalBackground" active="#article" passive="#unix"/>
+      <relation name="hasHistoricalBackground" ref="https://claudiabriccolani.github.io/history-of-linux-structured-data/ontology#hasHistoricalBackground" active="#article" passive="#unix"/>
       <relation name="creator" ref="http://purl.org/dc/terms/creator" active="#linux_kernel" passive="#torvalds"/>
       <relation name="creator" ref="http://purl.org/dc/terms/creator" active="#minix" passive="#tanenbaum"/>
       <relation name="creator" ref="http://purl.org/dc/terms/creator" active="#unix" passive="#thompson"/>
@@ -193,12 +193,12 @@
       <relation name="alumniOf" ref="https://schema.org/alumniOf" active="#torvalds" passive="#uh"/>
       <relation name="wasPresentAt" ref="http://www.europeana.eu/schemas/edm/wasPresentAt" active="#torvalds" passive="#debate_1992"/>
       <relation name="wasPresentAt" ref="http://www.europeana.eu/schemas/edm/wasPresentAt" active="#tanenbaum" passive="#debate_1992"/>
-      <relation name="announces" ref="https://example.org/history-of-linux/ontology#announces" active="#announcement_1991" passive="#linux_kernel"/>
-      <relation name="announcesAdoptionOf" ref="https://example.org/history-of-linux/ontology#announcesAdoptionOf" active="#release_notes_012" passive="#gpl"/>
+      <relation name="announces" ref="https://claudiabriccolani.github.io/history-of-linux-structured-data/ontology#announces" active="#announcement_1991" passive="#linux_kernel"/>
+      <relation name="announcesAdoptionOf" ref="https://claudiabriccolani.github.io/history-of-linux-structured-data/ontology#announcesAdoptionOf" active="#release_notes_012" passive="#gpl"/>
       <relation name="license" ref="http://purl.org/dc/terms/license" active="#linux_kernel" passive="#gpl"/>
-      <relation name="developedOn" ref="https://example.org/history-of-linux/ontology#developedOn" active="#linux_kernel" passive="#minix"/>
+      <relation name="developedOn" ref="https://claudiabriccolani.github.io/history-of-linux-structured-data/ontology#developedOn" active="#linux_kernel" passive="#minix"/>
       <relation name="wasInfluencedBy" ref="http://www.w3.org/ns/prov#wasInfluencedBy" active="#minix" passive="#unix"/>
-      <relation name="wasOpenedBy" ref="https://example.org/history-of-linux/ontology#wasOpenedBy" active="#debate_1992" passive="#linux_is_obsolete"/>
+      <relation name="wasOpenedBy" ref="https://claudiabriccolani.github.io/history-of-linux-structured-data/ontology#wasOpenedBy" active="#debate_1992" passive="#linux_is_obsolete"/>
       <relation name="about" ref="https://schema.org/about" active="#debate_1992" passive="#linux_kernel"/>
       <relation name="about" ref="https://schema.org/about" active="#debate_1992" passive="#c_kernel_arch"/>
       <relation name="subject" ref="http://purl.org/dc/terms/subject" active="#gpl" passive="#c_copyleft"/>

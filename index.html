@@ -9,50 +9,321 @@
 <body>
   <main class="container">
     <h1>History of Linux: a LODLAM project</h1>
+    <p class="subtitle">Claudia Briccolani · Information Science and Cultural Heritage, a.y. 2025-2026</p>
+
+    <nav class="toc">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#entities">Entities</a></li>
+        <li><a href="#theoretical-model">Theoretical model</a></li>
+        <li><a href="#conceptual-model">Conceptual model</a></li>
+        <li><a href="#tei-encoding">TEI encoding</a></li>
+        <li><a href="#transformations">Transformations</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#conclusions">Conclusions</a></li>
+        <li><a href="#references">References</a></li>
+      </ol>
+    </nav>
 
     <section id="introduction">
       <h2>Introduction</h2>
-      <!-- TODO -->
+      <p>This project turns the English Wikipedia article <a href="https://en.wikipedia.org/wiki/History_of_Linux">History of Linux</a> (last edited 6 December 2026, retrieved 29 December 2026) into structured data. The article tells how the Linux kernel began in 1991 as a personal project of Linus Torvalds, what came before it (Unix, MINIX, the GNU Project) and how it developed afterwards.</p>
+      <p>The work has three parts:</p>
+      <ol>
+        <li>a TEI P5 encoding of the full text, in which the main people, organisations, software, documents, events and concepts are tagged and described;</li>
+        <li>an HTML edition generated from the TEI with XSLT;</li>
+        <li>an RDF dataset generated from the TEI with Python, based on existing ontologies and a few properties defined for the project.</li>
+      </ol>
+      <p>Like the source article, everything is released under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+      <h3>Files</h3>
+      <ul>
+        <li>TEI encoding: <a href="tei/history_of_linux.xml">tei/history_of_linux.xml</a></li>
+        <li>XSLT stylesheet: <a href="xslt/tei2html.xsl">xslt/tei2html.xsl</a></li>
+        <li>HTML edition: <a href="html/history_of_linux.html">html/history_of_linux.html</a></li>
+        <li>RDF dataset: <a href="rdf/dataset.ttl">rdf/dataset.ttl</a> (Turtle) and <a href="rdf/dataset.rdf">rdf/dataset.rdf</a> (RDF/XML)</li>
+        <li>Project ontology: <a href="rdf/ontology.ttl">rdf/ontology.ttl</a></li>
+        <li>Scripts: <a href="scripts/tei2html.py">scripts/tei2html.py</a>, <a href="scripts/tei2rdf.py">scripts/tei2rdf.py</a>, <a href="scripts/check.py">scripts/check.py</a>, <a href="scripts/requirements.txt">scripts/requirements.txt</a></li>
+        <li>Models: <a href="img/theoretical-model.png">img/theoretical-model.png</a>, <a href="img/conceptual-model.png">img/conceptual-model.png</a></li>
+        <li>Stylesheet shared by this report and the edition: <a href="css/style.css">css/style.css</a></li>
+        <li>Repository guide: <a href="README.md">README.md</a></li>
+      </ul>
     </section>
 
     <section id="entities">
       <h2>Entities</h2>
-      <!-- TODO -->
+      <p>The TEI describes 25 entities: the article itself (in the header), 19 entities in the standOff lists, and 5 concepts in the taxonomy. The table below is taken from the TEI. <em>Mentions</em> counts the tagged mentions in the text, and <em>URI</em> is the identifier used in the RDF dataset, abbreviated with the category prefix (for example <code>person:</code> stands for <code>https://claudiabriccolani.github.io/history-of-linux-structured-data/person/</code>).</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Type</th><th>Authority</th><th>Mentions</th><th>URI</th></tr>
+          </thead>
+          <tbody>
+          <tr data-id="article"><td><span class="ent ent-article">History of Linux</span></td><td>Article</td><td><span class="none">none</span></td><td class="num">0</td><td><code>article:article</code></td></tr>
+          <tr data-id="torvalds"><td><span class="ent ent-person">Linus Torvalds</span></td><td>Person</td><td><a href="https://www.wikidata.org/entity/Q34253">Wikidata Q34253</a><br><a href="http://viaf.org/viaf/85515270">VIAF 85515270</a></td><td class="num">42</td><td><code>person:torvalds</code></td></tr>
+          <tr data-id="tanenbaum"><td><span class="ent ent-person">Andrew S. Tanenbaum</span></td><td>Person</td><td><a href="https://www.wikidata.org/entity/Q92621">Wikidata Q92621</a><br><a href="http://viaf.org/viaf/108789370">VIAF 108789370</a></td><td class="num">6</td><td><code>person:tanenbaum</code></td></tr>
+          <tr data-id="stallman"><td><span class="ent ent-person">Richard Stallman</span></td><td>Person</td><td><a href="https://www.wikidata.org/entity/Q7439">Wikidata Q7439</a><br><a href="http://viaf.org/viaf/172877655">VIAF 172877655</a></td><td class="num">2</td><td><code>person:stallman</code></td></tr>
+          <tr data-id="thompson"><td><span class="ent ent-person">Ken Thompson</span></td><td>Person</td><td><a href="https://www.wikidata.org/entity/Q1107006">Wikidata Q1107006</a><br><a href="http://viaf.org/viaf/103083869">VIAF 103083869</a></td><td class="num">2</td><td><code>person:thompson</code></td></tr>
+          <tr data-id="ritchie"><td><span class="ent ent-person">Dennis Ritchie</span></td><td>Person</td><td><a href="https://www.wikidata.org/entity/Q45575">Wikidata Q45575</a><br><a href="http://viaf.org/viaf/616522">VIAF 616522</a></td><td class="num">2</td><td><code>person:ritchie</code></td></tr>
+          <tr data-id="diamond"><td><span class="ent ent-person">David Diamond</span></td><td>Person</td><td><span class="none">none</span></td><td class="num">0</td><td><code>person:diamond</code></td></tr>
+          <tr data-id="uh"><td><span class="ent ent-organization">University of Helsinki</span></td><td>Organization (university)</td><td><a href="https://www.wikidata.org/entity/Q28695">Wikidata Q28695</a></td><td class="num">1</td><td><code>organization:uh</code></td></tr>
+          <tr data-id="vu"><td><span class="ent ent-organization">Vrije Universiteit Amsterdam</span></td><td>Organization (university)</td><td><span class="none">none</span></td><td class="num">0</td><td><code>organization:vu</code></td></tr>
+          <tr data-id="fsf"><td><span class="ent ent-organization">Free Software Foundation</span></td><td>Organization</td><td><span class="none">none</span></td><td class="num">0</td><td><code>organization:fsf</code></td></tr>
+          <tr data-id="helsinki"><td><span class="ent ent-place">Helsinki</span></td><td>Place</td><td><span class="none">none</span></td><td class="num">0</td><td><code>place:helsinki</code></td></tr>
+          <tr data-id="linux_kernel"><td><span class="ent ent-software">Linux kernel</span></td><td>Software</td><td><a href="https://www.wikidata.org/entity/Q14579">Wikidata Q14579</a></td><td class="num">23</td><td><code>software:linux-kernel</code></td></tr>
+          <tr data-id="minix"><td><span class="ent ent-software">MINIX</span></td><td>Software</td><td><a href="https://www.wikidata.org/entity/Q187906">Wikidata Q187906</a></td><td class="num">13</td><td><code>software:minix</code></td></tr>
+          <tr data-id="unix"><td><span class="ent ent-software">Unix</span></td><td>Software</td><td><a href="https://www.wikidata.org/entity/Q11368">Wikidata Q11368</a></td><td class="num">19</td><td><code>software:unix</code></td></tr>
+          <tr data-id="gpl"><td><span class="ent ent-document">GNU General Public License</span></td><td>Document (licence)</td><td><a href="https://www.wikidata.org/entity/Q7603">Wikidata Q7603</a></td><td class="num">14</td><td><code>document:gpl</code></td></tr>
+          <tr data-id="just_for_fun"><td><span class="ent ent-document">Just for Fun: The Story of an Accidental Revolutionary</span></td><td>Document (book)</td><td><a href="https://www.wikidata.org/entity/Q185705">Wikidata Q185705</a></td><td class="num">1</td><td><code>document:just-for-fun</code></td></tr>
+          <tr data-id="announcement_1991"><td><span class="ent ent-document">What would you like to see most in minix?</span></td><td>Document (post)</td><td><span class="none">none</span></td><td class="num">1</td><td><code>document:announcement-1991</code></td></tr>
+          <tr data-id="linux_is_obsolete"><td><span class="ent ent-document">LINUX is obsolete</span></td><td>Document (post)</td><td><span class="none">none</span></td><td class="num">2</td><td><code>document:linux-is-obsolete</code></td></tr>
+          <tr data-id="release_notes_012"><td><span class="ent ent-document">RELEASE NOTES FOR LINUX v0.12</span></td><td>Document (release notes)</td><td><span class="none">none</span></td><td class="num">1</td><td><code>document:release-notes-012</code></td></tr>
+          <tr data-id="debate_1992"><td><span class="ent ent-event">Tanenbaum–Torvalds debate</span></td><td>Event</td><td><span class="none">none</span></td><td class="num">2</td><td><code>event:debate-1992</code></td></tr>
+          <tr data-id="c_os"><td><span class="ent ent-concept">Operating systems</span></td><td>Concept</td><td><span class="none">none</span></td><td class="num">12</td><td><code>concept:os</code></td></tr>
+          <tr data-id="c_free_software"><td><span class="ent ent-concept">Free software</span></td><td>Concept</td><td><span class="none">none</span></td><td class="num">4</td><td><code>concept:free-software</code></td></tr>
+          <tr data-id="c_open_source"><td><span class="ent ent-concept">Open source software</span></td><td>Concept</td><td><span class="none">none</span></td><td class="num">4</td><td><code>concept:open-source</code></td></tr>
+          <tr data-id="c_copyleft"><td><span class="ent ent-concept">Copyleft</span></td><td>Concept</td><td><span class="none">none</span></td><td class="num">1</td><td><code>concept:copyleft</code></td></tr>
+          <tr data-id="c_kernel_arch"><td><span class="ent ent-concept">Kernel architecture</span></td><td>Concept</td><td><span class="none">none</span></td><td class="num">2</td><td><code>concept:kernel-arch</code></td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section id="theoretical-model">
       <h2>Theoretical model</h2>
-      <!-- TODO -->
+      <figure>
+        <a href="img/theoretical-model.png"><img src="img/theoretical-model.png" alt="Graph of the 25 entities of the project and the 34 relations between them, centred on the article History of Linux."></a>
+        <figcaption>Theoretical model: the entities and their relations in natural language. Click to enlarge.</figcaption>
+      </figure>
+      <p>How to read it:</p>
+      <ul>
+        <li>Each box is an entity. Its colour gives its type (legend, top left). The Wikidata and VIAF identifiers recorded in the TEI appear under the name.</li>
+        <li>Each arrow is a relation, read from subject to object along the arrow: “Linus Torvalds <em>wrote</em> Release notes 0.12”.</li>
+        <li>The dark box is the article. The thicker arrows that leave it say what the article does: it is about the Linux kernel, narrates the debate, quotes the 1991 post, has three subjects, and gives Unix as background.</li>
+      </ul>
+      <p>Dashed lines are indirect relations: they connect entities but are not stated in the article text. There are five of them:</p>
+      <ul>
+        <li>Andrew S. Tanenbaum <em>worked at</em> Vrije Universiteit Amsterdam;</li>
+        <li>Richard Stallman <em>founded</em> the Free Software Foundation;</li>
+        <li>the Free Software Foundation <em>publishes</em> the GNU General Public License;</li>
+        <li>the University of Helsinki <em>is located in</em> Helsinki;</li>
+        <li>Copyleft <em>is a principle of</em> free software.</li>
+      </ul>
+      <p>The three entities drawn with a dashed border (Vrije Universiteit Amsterdam, Free Software Foundation, Helsinki) are reached only through these relations. None of them is tagged in the text.</p>
     </section>
 
     <section id="conceptual-model">
       <h2>Conceptual model</h2>
-      <!-- TODO -->
+      <figure>
+        <a href="img/conceptual-model.png"><img src="img/conceptual-model.png" alt="Graffoo diagram of the classes, object properties and data properties used in the RDF dataset."></a>
+        <figcaption>Conceptual model in Graffoo notation: yellow boxes are classes, green parallelograms are datatypes, blue arrows are object properties, green arrows are data properties. Click to enlarge.</figcaption>
+      </figure>
+      <p>Each relation of the theoretical model is expressed by one property. The table also gives the number of triples that use it in the dataset.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Relation in natural language</th><th>Property</th><th>From → to</th><th>Triples</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>is about</td><td><code>schema:about</code></td><td>article → Linux kernel; debate → Linux kernel, Kernel architecture</td><td class="num" data-stat="prop-schema-about">3</td></tr>
+            <tr><td>narrates</td><td><code>schema:mentions</code></td><td>article → debate</td><td class="num" data-stat="prop-schema-mentions">1</td></tr>
+            <tr><td>quotes</td><td><code>cito:includesQuotationFrom</code></td><td>article → post of 25 August 1991</td><td class="num" data-stat="prop-cito-includesQuotationFrom">1</td></tr>
+            <tr><td>has subject; applies</td><td><code>dcterms:subject</code></td><td>article → three concepts; GPL → Copyleft</td><td class="num" data-stat="prop-dcterms-subject">4</td></tr>
+            <tr><td>has background in</td><td><code>hol:hasHistoricalBackground</code></td><td>article → Unix</td><td class="num" data-stat="prop-hol-hasHistoricalBackground">1</td></tr>
+            <tr><td>created, co-created, wrote, co-wrote</td><td><code>dcterms:creator</code></td><td>work → person (inverted)</td><td class="num" data-stat="prop-dcterms-creator">10</td></tr>
+            <tr><td>studied at</td><td><code>schema:alumniOf</code></td><td>Torvalds → University of Helsinki</td><td class="num" data-stat="prop-schema-alumniOf">1</td></tr>
+            <tr><td>worked at (dashed)</td><td><code>schema:affiliation</code></td><td>Tanenbaum → Vrije Universiteit Amsterdam</td><td class="num" data-stat="prop-schema-affiliation">1</td></tr>
+            <tr><td>took part in</td><td><code>edm:wasPresentAt</code></td><td>Torvalds, Tanenbaum → debate</td><td class="num" data-stat="prop-edm-wasPresentAt">2</td></tr>
+            <tr><td>announces</td><td><code>hol:announces</code></td><td>post of 25 August 1991 → Linux kernel</td><td class="num" data-stat="prop-hol-announces">1</td></tr>
+            <tr><td>announces adoption of</td><td><code>hol:announcesAdoptionOf</code></td><td>release notes 0.12 → GPL</td><td class="num" data-stat="prop-hol-announcesAdoptionOf">1</td></tr>
+            <tr><td>is licensed under</td><td><code>dcterms:license</code></td><td>Linux kernel → GPL</td><td class="num" data-stat="prop-dcterms-license">1</td></tr>
+            <tr><td>was developed on</td><td><code>hol:developedOn</code></td><td>Linux kernel → MINIX</td><td class="num" data-stat="prop-hol-developedOn">1</td></tr>
+            <tr><td>is modelled on</td><td><code>prov:wasInfluencedBy</code></td><td>MINIX → Unix</td><td class="num" data-stat="prop-prov-wasInfluencedBy">1</td></tr>
+            <tr><td>was opened by</td><td><code>hol:wasOpenedBy</code></td><td>debate → post “LINUX is obsolete”</td><td class="num" data-stat="prop-hol-wasOpenedBy">1</td></tr>
+            <tr><td>is located in (dashed)</td><td><code>schema:location</code></td><td>University of Helsinki → Helsinki</td><td class="num" data-stat="prop-schema-location">1</td></tr>
+            <tr><td>founded (dashed)</td><td><code>schema:founder</code></td><td>Free Software Foundation → Stallman (inverted)</td><td class="num" data-stat="prop-schema-founder">1</td></tr>
+            <tr><td>publishes (dashed)</td><td><code>dcterms:publisher</code></td><td>GPL → Free Software Foundation (inverted)</td><td class="num" data-stat="prop-dcterms-publisher">1</td></tr>
+            <tr><td>is a principle of (dashed)</td><td><code>skos:related</code></td><td>Copyleft → Free software</td><td class="num" data-stat="prop-skos-related">1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>“Inverted” means that the property points the other way from the arrow in the theoretical model, because the reused property is defined that way.</p>
+      <p>Each entity also has literal values. Names are <code>foaf:name</code> for persons and <code>foaf:Organization</code> and <code>schema:name</code> for universities and places. Titles are <code>dcterms:title</code> for documents, software and the event. Dates are <code>dcterms:date</code>, typed <code>xsd:date</code> or <code>xsd:gYear</code>. The book has <code>schema:isbn</code>, posts have <code>hol:postedIn</code>, and concepts have <code>skos:prefLabel</code> and <code>skos:definition</code> in English. The script also keeps data from the TEI that the diagram does not show: birth dates (<code>schema:birthDate</code>), the notes on software and the description of the event (<code>dcterms:description</code>), the article’s last-edit date (<code>dcterms:modified</code>), and <code>rdfs:seeAlso</code> links to the Wikipedia page and to the numbered references of the HTML edition.</p>
+
+      <h3>Reused ontologies</h3>
+      <ul>
+        <li><strong>DCTerms</strong>: the standard for describing documents. It gives title, date, creator, subject, licence and publisher.</li>
+        <li><strong>FaBiO and CiTO</strong>: aligned with FRBR. FaBiO has a class for Wikipedia entries (<code>fabio:WikipediaEntry</code>), plus <code>fabio:Book</code>, <code>fabio:Expression</code> and <code>fabio:ComputerProgram</code>. CiTO states that the article quotes the 1991 post.</li>
+        <li><strong>SIOC</strong>: for online posts. The two Usenet posts are <code>sioc:Post</code>.</li>
+        <li><strong>EDM</strong>: for events in cultural heritage. The debate is an <code>edm:Event</code>, and its participants are linked with <code>edm:wasPresentAt</code>.</li>
+        <li><strong>SKOS</strong>: for subjects. The TEI taxonomy becomes a <code>skos:ConceptScheme</code> and each category a <code>skos:Concept</code>.</li>
+        <li><strong>FOAF and Schema.org</strong>: for people, organisations and places (<code>foaf:Person</code>, <code>foaf:Organization</code>, <code>schema:CollegeOrUniversity</code>, <code>schema:Place</code>), and for affiliation, founding, location, aboutness and mentions.</li>
+        <li><strong>PROV</strong>: <code>prov:wasInfluencedBy</code> expresses influence without copying code. “MINIX is modelled on Unix” states an influence, not that code was taken from Unix.</li>
+      </ul>
+
+      <h3>Project properties (hol:)</h3>
+      <p>Six properties are defined in <a href="rdf/ontology.ttl">rdf/ontology.ttl</a>, under the namespace <code>https://claudiabriccolani.github.io/history-of-linux-structured-data/ontology#</code>, because none of the reused ontologies expresses them. Their definitions (<code>rdfs:comment</code>) are:</p>
+      <ul>
+        <li><code>hol:hasHistoricalBackground</code>: “Links an article to the earlier software whose history it tells as a premise.” A subproperty of <code>schema:mentions</code>.</li>
+        <li><code>hol:announces</code>: “Links a post to the software it makes public for the first time.” A subproperty of <code>schema:about</code>.</li>
+        <li><code>hol:announcesAdoptionOf</code>: “Links a document to the licence whose adoption it declares.” A subproperty of <code>schema:about</code>.</li>
+        <li><code>hol:developedOn</code>: “Links a program to the system used as its development environment. It does not imply that code was reused.”</li>
+        <li><code>hol:wasOpenedBy</code>: “Links a public debate to the post that started it.”</li>
+        <li><code>hol:postedIn</code>: “Name of the newsgroup where a post appeared. The newsgroup is a value, not an entity of its own.”</li>
+      </ul>
+
+      <h3>Modelling choices</h3>
+      <ul>
+        <li><strong>The post “LINUX is obsolete” is a document, and the debate it opened is an event.</strong> The post has an author, a date, a title and a newsgroup. The debate has participants and topics, and the article says the post “marked the beginning” of it. They are two separate entities, linked by <code>hol:wasOpenedBy</code>.</li>
+        <li><strong>The article is distinct from the kernel it describes.</strong> The Wikipedia entry is a document with its own title, edit date, subjects and quotations. The Linux kernel is software with a creator and a licence. Merging them would assign, for example, the kernel’s licence to the article, so the article is linked to the kernel with <code>schema:about</code>.</li>
+        <li><strong>The GPL is a document, and copyleft is a concept.</strong> The GPL is a text with a creator (Stallman) and a publisher (the Free Software Foundation), and the kernel is licensed under it. Copyleft is the principle the licence applies (<code>dcterms:subject</code>), and it belongs to the taxonomy with the other subjects.</li>
+        <li><strong>comp.os.minix is a value, not an entity.</strong> The article says nothing about the newsgroup apart from its name. It is tagged <code>&lt;name type="newsgroup"&gt;</code> with no <code>@ref</code>, and in RDF it is the string value of <code>hol:postedIn</code>.</li>
+        <li><strong><code>dcterms:creator</code> goes from the work to the person.</strong> DCTerms defines the creator as “an entity responsible for making the resource”, so the subject is the resource, and the TEI relations have the work as <code>@active</code> and the person as <code>@passive</code>. “Created”, “wrote” and “co-wrote” all become <code>dcterms:creator</code>: a work with two authors has two triples.</li>
+      </ul>
     </section>
 
     <section id="tei-encoding">
       <h2>TEI encoding</h2>
-      <!-- TODO -->
+      <p>The <a href="tei/history_of_linux.xml">TEI file</a> has four parts:</p>
+      <ul>
+        <li><code>teiHeader</code>: the title and the encoder, the CC BY-SA 4.0 licence, the source article (a <code>bibl type="article"</code> with its dates and URL), the editorial decisions and the taxonomy of concepts.</li>
+        <li><code>standOff</code>: one list per kind of entity (persons, organisations, places, software, documents, events), with names, dates, Wikidata and VIAF identifiers, and the 34 relations.</li>
+        <li><code>body</code>: the full text in sections and subsections, with paragraphs, lists, figure captions, notes and quotations. Each mention of an entity points to its description with <code>@ref</code>, and dates carry a normalised <code>@when</code>.</li>
+        <li><code>back</code>: the 84 numbered references. In the text, citations are <code>&lt;ref type="citation" target="#refN"&gt;</code>.</li>
+      </ul>
+      <p>One entity, a tagged mention and a relation:</p>
+<pre><code>&lt;person xml:id="torvalds"&gt;
+  &lt;persName&gt;&lt;forename&gt;Linus&lt;/forename&gt; &lt;surname&gt;Torvalds&lt;/surname&gt;&lt;/persName&gt;
+  &lt;birth when="1969-12-28"/&gt;
+  &lt;idno type="Wikidata"&gt;https://www.wikidata.org/entity/Q34253&lt;/idno&gt;
+  &lt;idno type="VIAF"&gt;http://viaf.org/viaf/85515270&lt;/idno&gt;
+&lt;/person&gt;
+
+&lt;p&gt;In &lt;date when="1991"&gt;1991&lt;/date&gt;, while studying computer science at
+  &lt;orgName ref="#uh"&gt;University of Helsinki&lt;/orgName&gt;,
+  &lt;persName ref="#torvalds"&gt;Linus Torvalds&lt;/persName&gt; began a project that later
+  became the &lt;name type="software" ref="#linux_kernel"&gt;Linux kernel&lt;/name&gt;. …&lt;/p&gt;
+
+&lt;relation name="creator" ref="http://purl.org/dc/terms/creator"
+          active="#linux_kernel" passive="#torvalds"/&gt;</code></pre>
+      <p>The file is well-formed XML and is checked by the scripts. To check it yourself:</p>
+<pre><code>python -c "from lxml import etree; etree.parse('tei/history_of_linux.xml'); print('well-formed')"</code></pre>
     </section>
 
     <section id="transformations">
       <h2>Transformations</h2>
-      <!-- TODO -->
+      <h3>TEI to HTML</h3>
+      <p><a href="scripts/tei2html.py">scripts/tei2html.py</a> applies the XSLT 1.0 stylesheet <a href="xslt/tei2html.xsl">xslt/tei2html.xsl</a> with lxml and writes the <a href="html/history_of_linux.html">HTML edition</a>. The stylesheet renders the whole body and the references. Each tagged mention becomes a link to its row in an entity index at the end of the page, coloured by entity type (with a legend at the top), and each citation links to its reference and back. The index is built from <code>standOff</code> and the taxonomy:</p>
+<pre><code>&lt;xsl:template match="tei:persName[@ref] | tei:orgName[@ref] | tei:name[@ref]
+                     | tei:title[@ref] | tei:term[@ref] | tei:rs[@ref]"&gt;
+  &lt;xsl:variable name="target" select="key('id', substring-after(@ref, '#'))"/&gt;
+  &lt;xsl:variable name="cat"&gt;&lt;xsl:apply-templates select="$target" mode="cat"/&gt;&lt;/xsl:variable&gt;
+  ...
+  &lt;a class="ent ent-{$cat}" href="#ent-{$target/@xml:id}" title="{$label}: {$name}"&gt;
+    &lt;xsl:apply-templates/&gt;
+  &lt;/a&gt;
+&lt;/xsl:template&gt;</code></pre>
+      <p>The output is not indented, so that the stylesheet adds no spaces inside sentences.</p>
+
+      <h3>TEI to RDF</h3>
+      <p><a href="scripts/tei2rdf.py">scripts/tei2rdf.py</a> reads the TEI with lxml, builds the graph with rdflib, and writes <a href="rdf/dataset.ttl">rdf/dataset.ttl</a> and <a href="rdf/dataset.rdf">rdf/dataset.rdf</a>. No entity is written in the script: the classes follow from the TEI element and its <code>@type</code>, and URIs come from <code>xml:id</code>. Each <code>&lt;relation&gt;</code> becomes one triple:</p>
+<pre><code>def add_relations(self):
+    for relation in self.findall(".//tei:standOff/tei:listRelation/tei:relation"):
+        subject = self.uris[relation.get("active").removeprefix("#")]
+        obj = self.uris[relation.get("passive").removeprefix("#")]
+        self.add(subject, URIRef(relation.get("ref")), obj)</code></pre>
+      <p>Wikidata identifiers are written in the TEI as <code>https://www.wikidata.org/entity/Q…</code>. In <code>owl:sameAs</code> the script uses the form <code>http://www.wikidata.org/entity/Q…</code>, because that is the form Wikidata uses in its own RDF. The dataset also describes itself (<code>dcat:Dataset</code>), with its title, creator, licence (CC BY-SA 4.0) and sources.</p>
+
+      <h3>Commands</h3>
+      <p>From the repository root, with Python 3.9 or later (on Windows, <code>py</code> may replace <code>python</code>):</p>
+<pre><code>python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r scripts/requirements.txt
+python scripts/tei2html.py       # writes html/history_of_linux.html
+python scripts/tei2rdf.py        # writes rdf/dataset.ttl and rdf/dataset.rdf
+python scripts/check.py          # checks text, relations, links and the counts below</code></pre>
     </section>
 
     <section id="results">
       <h2>Results</h2>
-      <!-- TODO -->
+      <p>The outputs are the <a href="html/history_of_linux.html">HTML edition</a> and the RDF dataset in <a href="rdf/dataset.ttl">Turtle</a> and <a href="rdf/dataset.rdf">RDF/XML</a>. The counts below are computed from the files by <a href="scripts/check.py">scripts/check.py</a>, which also verifies that they match this page.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Measure</th><th>Count</th></tr></thead>
+          <tbody>
+            <tr><th colspan="2">Text (TEI body and back)</th></tr>
+            <tr><td>Words in the body</td><td class="num" data-stat="words">4939</td></tr>
+            <tr><td>Sections</td><td class="num" data-stat="sections">8</td></tr>
+            <tr><td>Subsections</td><td class="num" data-stat="subsections">8</td></tr>
+            <tr><td>Paragraphs</td><td class="num" data-stat="paragraphs">68</td></tr>
+            <tr><td>Block quotations</td><td class="num" data-stat="quotations">5</td></tr>
+            <tr><td>Figures (caption only)</td><td class="num" data-stat="figures">4</td></tr>
+            <tr><td>Tagged dates</td><td class="num" data-stat="dates">95</td></tr>
+            <tr><td>Numbered references</td><td class="num" data-stat="references">84</td></tr>
+            <tr><td>Citations in the text</td><td class="num" data-stat="citations">98</td></tr>
+            <tr><th colspan="2">Entities</th></tr>
+            <tr><td>Entities</td><td class="num" data-stat="entities">25</td></tr>
+            <tr><td>Article</td><td class="num" data-stat="entities-article">1</td></tr>
+            <tr><td>Persons</td><td class="num" data-stat="entities-person">6</td></tr>
+            <tr><td>Organizations</td><td class="num" data-stat="entities-organization">3</td></tr>
+            <tr><td>Places</td><td class="num" data-stat="entities-place">1</td></tr>
+            <tr><td>Software</td><td class="num" data-stat="entities-software">3</td></tr>
+            <tr><td>Documents</td><td class="num" data-stat="entities-document">5</td></tr>
+            <tr><td>Events</td><td class="num" data-stat="entities-event">1</td></tr>
+            <tr><td>Concepts</td><td class="num" data-stat="entities-concept">5</td></tr>
+            <tr><td>Entities with a Wikidata or VIAF identifier</td><td class="num" data-stat="with-authority">11</td></tr>
+            <tr><td>Entities without one</td><td class="num" data-stat="without-authority">14</td></tr>
+            <tr><th colspan="2">Tagged mentions</th></tr>
+            <tr><td>All mentions with <code>@ref</code></td><td class="num" data-stat="mentions">154</td></tr>
+            <tr><td><code>persName</code></td><td class="num" data-stat="mentions-persName">54</td></tr>
+            <tr><td><code>orgName</code></td><td class="num" data-stat="mentions-orgName">1</td></tr>
+            <tr><td><code>name</code> (software, licence)</td><td class="num" data-stat="mentions-name">69</td></tr>
+            <tr><td><code>title</code></td><td class="num" data-stat="mentions-title">3</td></tr>
+            <tr><td><code>term</code></td><td class="num" data-stat="mentions-term">23</td></tr>
+            <tr><td><code>rs</code></td><td class="num" data-stat="mentions-rs">4</td></tr>
+            <tr><th colspan="2">RDF dataset</th></tr>
+            <tr><td>Relations in the TEI, all present as triples</td><td class="num" data-stat="relations">34</td></tr>
+            <tr><td>Triples in dataset.ttl</td><td class="num" data-stat="triples">141</td></tr>
+            <tr><td><code>owl:sameAs</code> links to Wikidata and VIAF</td><td class="num" data-stat="sameas">16</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The checks also confirm that the text of the HTML edition is the same as the text of the TEI, word for word and with the same spacing, that <code>dataset.ttl</code> and <code>dataset.rdf</code> contain the same graph, and that no internal link or image is broken.</p>
     </section>
 
     <section id="conclusions">
       <h2>Conclusions</h2>
-      <!-- TODO -->
+      <p>The project produces, from a single TEI file, a readable edition in which every tagged mention leads to a described entity, and an RDF dataset in which those entities are typed with reused ontologies, linked to Wikidata and VIAF where possible, and connected by the 34 relations of the theoretical model.</p>
+      <p>Limits:</p>
+      <ul>
+        <li><strong>Entities without authority links.</strong> 14 of the 25 entities have no Wikidata or VIAF identifier: the article, David Diamond, Vrije Universiteit Amsterdam, the Free Software Foundation, Helsinki, the two Usenet posts, the release notes 0.12, the Tanenbaum–Torvalds debate and the five concepts. No identifier was added without checking it, so these entities are linked only inside the dataset.</li>
+        <li><strong>Entities not in the text.</strong> Vrije Universiteit Amsterdam, the Free Software Foundation and Helsinki have no tagged mention. They exist only through the indirect (dashed) relations, and David Diamond only as co-author of <em>Just for Fun</em>.</li>
+        <li><strong>Partial annotation.</strong> Only the 25 selected entities are tagged. Many other names in the text (Microsoft, IBM, the GNU Project, Debian, Red Hat, the SCO Group, the Linux Foundation and others) are transcribed as plain text.</li>
+        <li><strong>References without URLs.</strong> The TEI keeps the text of the 84 references but not their web addresses. In the edition, citations link to the references and back, but not to the cited sources.</li>
+        <li><strong>No images.</strong> The article’s images are not reproduced; only their captions are.</li>
+        <li><strong>Revision.</strong> The TEI records the date of the last edit but not the Wikipedia revision ID, so the exact version cannot be opened by link.</li>
+        <li><strong>URIs do not resolve.</strong> The entity URIs and the <code>hol:</code> namespace sit under the GitHub Pages address, but a static site has no page for each entity. They identify things without returning a description.</li>
+        <li><strong>Simplifications.</strong> Created, co-created and wrote all become <code>dcterms:creator</code>. Relations carry no dates or roles (for example, when Torvalds studied in Helsinki).</li>
+        <li><strong>Validation.</strong> The TEI is checked for well-formedness and by the scripts, but not validated against the TEI RELAX NG schema.</li>
+      </ul>
     </section>
 
     <section id="references">
       <h2>References</h2>
-      <!-- TODO -->
+      <ul>
+        <li>Wikipedia contributors, <a href="https://en.wikipedia.org/wiki/History_of_Linux">History of Linux</a>, Wikipedia, last edited 6 December 2026, retrieved 29 December 2026.</li>
+        <li>TEI Consortium, <a href="https://tei-c.org/guidelines/p5/">TEI P5: Guidelines for Electronic Text Encoding and Interchange</a>.</li>
+        <li>DCMI, <a href="https://www.dublincore.org/specifications/dublin-core/dcmi-terms/">DCMI Metadata Terms</a>.</li>
+        <li>SPAR Ontologies, <a href="http://purl.org/spar/fabio">FaBiO, the FRBR-aligned Bibliographic Ontology</a> and <a href="http://purl.org/spar/cito">CiTO, the Citation Typing Ontology</a>.</li>
+        <li><a href="http://rdfs.org/sioc/spec/">SIOC Core Ontology Specification</a>.</li>
+        <li>Europeana, <a href="https://pro.europeana.eu/page/edm-documentation">Europeana Data Model documentation</a>.</li>
+        <li>W3C, <a href="https://www.w3.org/TR/skos-reference/">SKOS Simple Knowledge Organization System Reference</a>.</li>
+        <li><a href="http://xmlns.com/foaf/spec/">FOAF Vocabulary Specification</a>.</li>
+        <li><a href="https://schema.org/">Schema.org</a>.</li>
+        <li>W3C, <a href="https://www.w3.org/TR/prov-o/">PROV-O: The PROV Ontology</a>.</li>
+        <li>W3C, <a href="https://www.w3.org/TR/vocab-dcat-3/">Data Catalog Vocabulary (DCAT)</a>.</li>
+        <li><a href="https://essepuntato.it/graffoo/">Graffoo, the Graphical Framework for OWL Ontologies</a>.</li>
+      </ul>
     </section>
   </main>
 </body>

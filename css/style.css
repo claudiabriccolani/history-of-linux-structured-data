@@ -1,43 +1,128 @@
+/* Shared by index.html (report) and html/history_of_linux.html (edition). */
+
+:root {
+  --text: #1f2328;
+  --muted: #57606a;
+  --bg: #ffffff;
+  --soft: #f6f8fa;
+  --border: #d0d7de;
+  --link: #0a58a8;
+
+  /* Entity types, as in the theoretical model */
+  --article: #2e3e50;
+  --person: #cfe2f3;
+  --organization: #fce1c2;
+  --place: #e5dccb;
+  --software: #d3eddb;
+  --document: #fdf0b0;
+  --event: #f6cfcf;
+  --concept: #e3d9f4;
+}
+
+* { box-sizing: border-box; }
+
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
   line-height: 1.6;
-  color: #222;
-  background: #fff;
+  color: var(--text);
+  background: var(--bg);
 }
 
 .container {
-  max-width: 860px;
+  max-width: 48rem;
   margin: 0 auto;
-  padding: 2rem 1rem;
+  padding: 1.5rem 1rem 4rem;
 }
 
-h1, h2, h3 {
-  line-height: 1.25;
-}
+h1, h2, h3 { line-height: 1.25; margin: 2rem 0 0.75rem; }
+h1 { font-size: 2rem; margin-top: 1rem; }
+h2 { font-size: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+h3 { font-size: 1.2rem; }
 
-img {
-  max-width: 100%;
-  height: auto;
-}
+a { color: var(--link); }
+img { max-width: 100%; height: auto; }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 1rem 0;
-}
+.subtitle, .doc-meta, .note, figcaption { color: var(--muted); }
+.topbar { font-size: 0.95rem; }
 
+/* Figures and quotations */
+figure { margin: 1.5rem 0; }
+figure img { display: block; border: 1px solid var(--border); }
+figcaption { font-size: 0.95rem; margin-top: 0.4rem; }
+figure.figure { border-left: 3px solid var(--border); padding-left: 0.75rem; }
+figure.figure figcaption::before { content: "Figure: "; font-weight: 600; }
+
+blockquote {
+  margin: 0;
+  padding: 0.25rem 1rem;
+  border-left: 4px solid var(--border);
+  background: var(--soft);
+}
+blockquote ul { list-style: none; padding-left: 0.5rem; }
+
+.note.hatnote { font-style: italic; }
+sup.cite { font-size: 0.75em; line-height: 0; }
+sup.cite a { text-decoration: none; }
+
+/* Code */
+pre, code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.875rem; }
+pre {
+  overflow-x: auto;
+  padding: 0.75rem 1rem;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+:not(pre) > code { background: var(--soft); padding: 0.1em 0.3em; border-radius: 3px; }
+
+/* Tables: scroll sideways on narrow screens */
+.table-wrap { overflow-x: auto; margin: 1rem 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 th, td {
-  padding: 0.5rem 0.75rem;
-  border: 1px solid #ddd;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--border);
   text-align: left;
   vertical-align: top;
 }
+th { background: var(--soft); }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.none { color: var(--muted); }
 
-th {
-  background: #f4f4f4;
+/* Entities */
+.ent {
+  padding: 0 0.1em;
+  border-radius: 3px;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.35);
 }
+a.ent:hover, a.ent:focus { border-bottom-width: 2px; }
+.ent-article { background: var(--article); color: #fff; }
+.ent-person { background: var(--person); }
+.ent-organization { background: var(--organization); }
+.ent-place { background: var(--place); }
+.ent-software { background: var(--software); }
+.ent-document { background: var(--document); }
+.ent-event { background: var(--event); }
+.ent-concept { background: var(--concept); }
+.value { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.9em; }
 
-tr:nth-child(even) td {
-  background: #fafafa;
+.legend .ent { display: inline-block; margin: 0.1rem 0; padding: 0 0.35em; }
+.toc { background: var(--soft); border: 1px solid var(--border); padding: 0.5rem 1rem; margin: 1rem 0; }
+.toc h2 { border: 0; font-size: 1.1rem; margin: 0.5rem 0; }
+.toc ol { margin: 0; padding-left: 1.25rem; }
+
+/* References */
+.references-list { padding-left: 2rem; font-size: 0.95rem; }
+.references-list li { margin-bottom: 0.35rem; }
+.references-list li:target, tr:target { background: #fff8c5; }
+.backlinks a { text-decoration: none; }
+
+@media (max-width: 30rem) {
+  body { font-size: 1rem; }
+  h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.3rem; }
+  .references-list { padding-left: 1.5rem; }
 }

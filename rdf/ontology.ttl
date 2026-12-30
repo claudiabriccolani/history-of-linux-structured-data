@@ -1,4 +1,4 @@
-@prefix hol: <https://example.org/history-of-linux/ontology#> .
+@prefix hol: <https://claudiabriccolani.github.io/history-of-linux-structured-data/ontology#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -8,7 +8,7 @@
 @prefix sioc: <http://rdfs.org/sioc/ns#> .
 @prefix edm: <http://www.europeana.eu/schemas/edm/> .
 
-<https://example.org/history-of-linux/ontology> a owl:Ontology ;
+<https://claudiabriccolani.github.io/history-of-linux-structured-data/ontology> a owl:Ontology ;
     dcterms:title "History of Linux ontology"@en ;
     dcterms:description "Properties defined for the project because no reused ontology expresses them. All classes and all other properties are reused."@en .
 

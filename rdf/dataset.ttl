@@ -1,0 +1,190 @@
+@prefix article: <https://claudiabriccolani.github.io/history-of-linux-structured-data/article/> .
+@prefix cito: <http://purl.org/spar/cito/> .
+@prefix concept: <https://claudiabriccolani.github.io/history-of-linux-structured-data/concept/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix document: <https://claudiabriccolani.github.io/history-of-linux-structured-data/document/> .
+@prefix edm: <http://www.europeana.eu/schemas/edm/> .
+@prefix event: <https://claudiabriccolani.github.io/history-of-linux-structured-data/event/> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix hol: <https://claudiabriccolani.github.io/history-of-linux-structured-data/ontology#> .
+@prefix organization: <https://claudiabriccolani.github.io/history-of-linux-structured-data/organization/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix person: <https://claudiabriccolani.github.io/history-of-linux-structured-data/person/> .
+@prefix place: <https://claudiabriccolani.github.io/history-of-linux-structured-data/place/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sioc: <http://rdfs.org/sioc/ns#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix software: <https://claudiabriccolani.github.io/history-of-linux-structured-data/software/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+article:article a fabio:WikipediaEntry ;
+    dcterms:modified "2026-12-06"^^xsd:date ;
+    dcterms:subject concept:free-software,
+        concept:open-source,
+        concept:os ;
+    dcterms:title "History of Linux" ;
+    cito:includesQuotationFrom document:announcement-1991 ;
+    rdfs:seeAlso <https://en.wikipedia.org/wiki/History_of_Linux> ;
+    hol:hasHistoricalBackground software:unix ;
+    schema:about software:linux-kernel ;
+    schema:mentions event:debate-1992 .
+
+<https://claudiabriccolani.github.io/history-of-linux-structured-data/dataset> a dcat:Dataset ;
+    dcterms:conformsTo <https://claudiabriccolani.github.io/history-of-linux-structured-data/ontology> ;
+    dcterms:creator [ a foaf:Person ;
+            foaf:name "Claudia Briccolani" ] ;
+    dcterms:issued "2026"^^xsd:gYear ;
+    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    dcterms:source <https://claudiabriccolani.github.io/history-of-linux-structured-data/tei/history_of_linux.xml>,
+        <https://en.wikipedia.org/wiki/History_of_Linux> ;
+    dcterms:title "History of Linux: RDF dataset"@en .
+
+document:just-for-fun a fabio:Book ;
+    dcterms:creator person:diamond,
+        person:torvalds ;
+    dcterms:date "2001"^^xsd:gYear ;
+    dcterms:title "Just for Fun: The Story of an Accidental Revolutionary" ;
+    owl:sameAs <http://www.wikidata.org/entity/Q185705> ;
+    schema:isbn "0-06-662072-4" .
+
+document:release-notes-012 a fabio:Expression ;
+    dcterms:creator person:torvalds ;
+    dcterms:date "1992-01-05"^^xsd:date ;
+    dcterms:title "RELEASE NOTES FOR LINUX v0.12" ;
+    rdfs:seeAlso <https://claudiabriccolani.github.io/history-of-linux-structured-data/html/history_of_linux.html#ref23> ;
+    hol:announcesAdoptionOf document:gpl .
+
+concept:copyleft a skos:Concept ;
+    skos:definition "licensing that keeps derivative works under the same freedoms"@en ;
+    skos:inScheme concept:concepts ;
+    skos:prefLabel "Copyleft"@en ;
+    skos:related concept:free-software .
+
+concept:kernel-arch a skos:Concept ;
+    skos:definition "the contrast between monolithic kernels and microkernels"@en ;
+    skos:inScheme concept:concepts ;
+    skos:prefLabel "Kernel architecture"@en .
+
+concept:open-source a skos:Concept ;
+    skos:definition "software with publicly available and reusable source code"@en ;
+    skos:inScheme concept:concepts ;
+    skos:prefLabel "Open source software"@en .
+
+concept:os a skos:Concept ;
+    skos:definition "system software managing hardware and programs"@en ;
+    skos:inScheme concept:concepts ;
+    skos:prefLabel "Operating systems"@en .
+
+document:announcement-1991 a sioc:Post ;
+    dcterms:creator person:torvalds ;
+    dcterms:date "1991-08-25"^^xsd:date ;
+    dcterms:title "What would you like to see most in minix?" ;
+    rdfs:seeAlso <https://claudiabriccolani.github.io/history-of-linux-structured-data/html/history_of_linux.html#ref19> ;
+    hol:announces software:linux-kernel ;
+    hol:postedIn "comp.os.minix" .
+
+document:linux-is-obsolete a sioc:Post ;
+    dcterms:creator person:tanenbaum ;
+    dcterms:date "1992-01-29"^^xsd:date ;
+    dcterms:title "LINUX is obsolete" ;
+    rdfs:seeAlso <https://claudiabriccolani.github.io/history-of-linux-structured-data/html/history_of_linux.html#ref42> ;
+    hol:postedIn "comp.os.minix" .
+
+organization:fsf a foaf:Organization ;
+    foaf:name "Free Software Foundation" ;
+    schema:founder person:stallman .
+
+organization:uh a schema:CollegeOrUniversity ;
+    owl:sameAs <http://www.wikidata.org/entity/Q28695> ;
+    schema:location place:helsinki ;
+    schema:name "University of Helsinki" .
+
+organization:vu a schema:CollegeOrUniversity ;
+    schema:name "Vrije Universiteit Amsterdam" .
+
+person:diamond a foaf:Person ;
+    foaf:name "David Diamond" .
+
+person:ritchie a foaf:Person ;
+    owl:sameAs <http://viaf.org/viaf/616522>,
+        <http://www.wikidata.org/entity/Q45575> ;
+    foaf:name "Dennis Ritchie" .
+
+person:thompson a foaf:Person ;
+    owl:sameAs <http://viaf.org/viaf/103083869>,
+        <http://www.wikidata.org/entity/Q1107006> ;
+    foaf:name "Ken Thompson" .
+
+place:helsinki a schema:Place ;
+    schema:name "Helsinki" .
+
+software:minix a fabio:ComputerProgram ;
+    dcterms:creator person:tanenbaum ;
+    dcterms:description "Unix-like system for academic use, released in 1987"@en ;
+    dcterms:title "MINIX" ;
+    owl:sameAs <http://www.wikidata.org/entity/Q187906> ;
+    prov:wasInfluencedBy software:unix .
+
+concept:free-software a skos:Concept ;
+    skos:definition "software that users may run, study, share and modify"@en ;
+    skos:inScheme concept:concepts ;
+    skos:prefLabel "Free software"@en .
+
+document:gpl a dcterms:LicenseDocument ;
+    dcterms:creator person:stallman ;
+    dcterms:publisher organization:fsf ;
+    dcterms:subject concept:copyleft ;
+    dcterms:title "GNU General Public License" ;
+    owl:sameAs <http://www.wikidata.org/entity/Q7603> .
+
+person:stallman a foaf:Person ;
+    owl:sameAs <http://viaf.org/viaf/172877655>,
+        <http://www.wikidata.org/entity/Q7439> ;
+    foaf:name "Richard Stallman" ;
+    schema:birthDate "1953-03-16"^^xsd:date .
+
+person:tanenbaum a foaf:Person ;
+    edm:wasPresentAt event:debate-1992 ;
+    owl:sameAs <http://viaf.org/viaf/108789370>,
+        <http://www.wikidata.org/entity/Q92621> ;
+    foaf:name "Andrew S. Tanenbaum" ;
+    schema:affiliation organization:vu ;
+    schema:birthDate "1944-03-16"^^xsd:date .
+
+software:unix a fabio:ComputerProgram ;
+    dcterms:creator person:ritchie,
+        person:thompson ;
+    dcterms:description "Operating system conceived at AT&T Bell Laboratories in 1969"@en ;
+    dcterms:title "Unix" ;
+    owl:sameAs <http://www.wikidata.org/entity/Q11368> .
+
+event:debate-1992 a edm:Event ;
+    dcterms:date "1992-01-29"^^xsd:date ;
+    dcterms:description "Public debate about the structure of the Linux kernel, opened by the post \"LINUX is obsolete\"."@en ;
+    dcterms:title "Tanenbaum–Torvalds debate" ;
+    hol:wasOpenedBy document:linux-is-obsolete ;
+    schema:about concept:kernel-arch,
+        software:linux-kernel .
+
+software:linux-kernel a fabio:ComputerProgram ;
+    dcterms:creator person:torvalds ;
+    dcterms:description "Operating system kernel begun by Linus Torvalds in 1991"@en ;
+    dcterms:license document:gpl ;
+    dcterms:title "Linux kernel" ;
+    owl:sameAs <http://www.wikidata.org/entity/Q14579> ;
+    hol:developedOn software:minix .
+
+person:torvalds a foaf:Person ;
+    edm:wasPresentAt event:debate-1992 ;
+    owl:sameAs <http://viaf.org/viaf/85515270>,
+        <http://www.wikidata.org/entity/Q34253> ;
+    foaf:name "Linus Torvalds" ;
+    schema:alumniOf organization:uh ;
+    schema:birthDate "1969-12-28"^^xsd:date .
+
+concept:concepts a skos:ConceptScheme .
+
